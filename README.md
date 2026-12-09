@@ -1,0 +1,39 @@
+# feature_support_lib
+
+Packages shared by every project: the common infrastructure (results and failures, typed routes) and features that more than one app needs (file picking). It grows one package at a time, as projects need them.
+
+| Package | Holds |
+| --- | --- |
+| `error_handler_with_result` | `Result<T>`, the `Failure` hierarchy (platform failures included) and `Stream.toResultStream()`. Pure Dart. |
+| `custom_go_router` | Typed routes over `go_router`: `AppRouteConfig`, `AppRoute`, `goToRoute` / `pushRoute`. |
+| `feature_file_picker` | Native dialogs to pick a file, several files, a folder or a save location (`FilePicker`, `FileSelectorFilePicker`). |
+
+Not here: assets, design tokens and design-system widgets. They grow with each project and stay in it.
+
+## Using a package
+
+Projects sit next to this repo and depend on it by path:
+
+```yaml
+dependencies:
+  feature_file_picker:
+    path: ../feature_support_lib/packages/feature_file_picker
+```
+
+Projects build against whatever is in this folder, uncommitted changes included. Once the repo has a remote, switch to git dependencies pinned to a tag, so each project picks when to move to a new version:
+
+```yaml
+  feature_file_picker:
+    git:
+      url: <remote>
+      path: packages/feature_file_picker
+      ref: feature_file_picker-v0.1.0
+```
+
+## Commands
+
+```bash
+flutter pub get                 # from the root: one workspace
+flutter analyze
+cd packages/<package> && flutter test
+```

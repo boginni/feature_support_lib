@@ -1,0 +1,13 @@
+name: feature_support_lib_workspace
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+workspace:
+  - packages/error_handler_with_result
+  - packages/custom_go_router
+  - packages/feature_file_picker
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
