@@ -16,7 +16,11 @@ Code that more than one project uses, or is about to:
 ## The consumers come first
 
 The projects that use these packages:
-- `../project_tracker` (`feature_file_picker`)
+- `../project_tracker` (`feature_file_picker`, `feature_custom_file_picker`)
+- `../music_lib` (`feature_custom_file_picker`, in its `media_file_picker`)
+- `../vaibe_piano` and `../music_transcriber` (`feature_file_picker`, `feature_custom_file_picker`)
+- `../feature_lib` (`error_handler_with_result` in its feature packages too, so a change there reaches every project using those)
+- `error_handler_with_result` and `custom_go_router`: every Flutter project next to this folder built from `../app_template`, and the template itself. List them with `grep -l feature_support_lib ../*/pubspec.yaml ../*/packages/*/pubspec.yaml ../*/xpackages/*/pubspec.yaml`. `../vaibe_roles` still has its own copies: its GitHub job can't reach this folder.
 
 Add a project here when it starts depending on a package. A change here can break any of them, so:
 - **After changing a package's API,** run `flutter analyze` (and the tests that touch it) in every project that depends on it. Report what broke. Don't fix a project unasked: another session may be working in it.

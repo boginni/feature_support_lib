@@ -8,6 +8,7 @@ workspace:
   - packages/error_handler_with_result
   - packages/custom_go_router
   - packages/feature_file_picker
+  - packages/feature_custom_file_picker
 
 dev_dependencies:
   flutter_lints: ^6.0.0

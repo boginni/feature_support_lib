@@ -1,0 +1,20 @@
+name: feature_custom_file_picker
+description: "A file picker drawn by the app, behind feature_file_picker's interface, that plugins add icons and previews to."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  feature_file_picker:
+    path: ../feature_file_picker
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

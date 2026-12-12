@@ -7,6 +7,7 @@ Packages shared by every project: the common infrastructure (results and failure
 | `error_handler_with_result` | `Result<T>`, the `Failure` hierarchy (platform failures included) and `Stream.toResultStream()`. Pure Dart. |
 | `custom_go_router` | Typed routes over `go_router`: `AppRouteConfig`, `AppRoute`, `goToRoute` / `pushRoute`. |
 | `feature_file_picker` | Native dialogs to pick a file, several files, a folder or a save location (`FilePicker`, `FileSelectorFilePicker`). |
+| `feature_custom_file_picker` | The same `FilePicker`, drawn by the app, with plugins for icons and previews in its rows (`CustomFilePicker`, `FilePickerPlugin`). |
 
 Not here: assets, design tokens and design-system widgets. They grow with each project and stay in it.
 
