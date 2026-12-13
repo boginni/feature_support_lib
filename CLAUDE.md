@@ -20,6 +20,7 @@ The projects that use these packages:
 - `../music_lib` (`feature_custom_file_picker`, in its `media_file_picker`)
 - `../vaibe_piano` and `../music_transcriber` (`feature_file_picker`, `feature_custom_file_picker`)
 - `../feature_lib` (`error_handler_with_result` in its feature packages too, so a change there reaches every project using those)
+- `../vaibe_piano` and `../music_lib` (`architecture_lints`, through `plugins:` in their `analysis_options.yaml`: a stricter rule there shows up as warnings, never as a broken build)
 - `error_handler_with_result` and `custom_go_router`: every Flutter project next to this folder built from `../app_template`, and the template itself. List them with `grep -l feature_support_lib ../*/pubspec.yaml ../*/packages/*/pubspec.yaml ../*/xpackages/*/pubspec.yaml`. `../vaibe_roles` still has its own copies: its GitHub job can't reach this folder.
 
 Add a project here when it starts depending on a package. A change here can break any of them, so:
@@ -30,7 +31,7 @@ Add a project here when it starts depending on a package. A change here can brea
 ## Package rules
 
 - **Exportable as is:**
-  - Each package has its own `pubspec.yaml` (`resolution: workspace`), `README.md`, `CHANGELOG.md`, `LICENSE` and barrel file `lib/<package>.dart`.
+  - Each package has its own `pubspec.yaml` (`resolution: workspace`), `README.md`, `CHANGELOG.md`, `LICENSE` and barrel file `lib/<package>.dart`. `architecture_lints` has `lib/main.dart` instead and isn't in the workspace: the analyzer loads it, with versions that match the Dart SDK's.
   - A package never imports an app, or another package's `lib/src`. Packages here may depend on each other only when it clearly pays off; say why in the README.
 - **Structure,** in layers, as in `feature_file_picker`:
   - `domain/`: `entities/` (immutable data, value equality where it's compared) and `contracts/` (interfaces such as `FilePicker`). No Flutter widgets, no I/O, unit-tested.
