@@ -26,6 +26,13 @@ Extend `FilePickerPlugin`; the picker knows nothing about what a plugin is for.
 | `preview(context, entry)` | What shows under the row. Every plugin's is shown. |
 | `closed()` | Letting go of what the previews hold. |
 
+## Its parts, in a page
+
+The components are exported, so a page of the app can be built from them without
+picking anything. `resource_monitor` shows what fills the disk this way:
+`FilePlacesComponent(names: ...)`, `FilePathComponent` and
+`FileEntriesComponent(sizeLabel: ...)`, with a plugin whose preview is a bar.
+
 ## Using it
 
 - Click selects, double click or Enter opens; arrows move, Alt+Up goes to the parent.

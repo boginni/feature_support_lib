@@ -4,6 +4,7 @@ import 'package:analysis_server_plugin/registry.dart';
 import 'src/avoid_arrow_builders.dart';
 import 'src/avoid_comments.dart';
 import 'src/avoid_constructor_logic.dart';
+import 'src/avoid_dart_io.dart';
 import 'src/avoid_controllers_in_components.dart';
 import 'src/avoid_hardcoded_text.dart';
 import 'src/avoid_implementation_types.dart';
@@ -56,6 +57,7 @@ class ArchitectureLintsPlugin extends Plugin {
     registry.registerLintRule(ConstControllers());
     registry.registerLintRule(AvoidControllersInComponents());
     registry.registerLintRule(RespectLayers());
+    registry.registerLintRule(AvoidDartIo());
     registry.registerLintRule(AvoidImplementationTypes());
     registry.registerLintRule(AvoidConstructorLogic());
     registry.registerLintRule(OneClassPerUiFile());

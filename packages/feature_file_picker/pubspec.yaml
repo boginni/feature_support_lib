@@ -1,6 +1,6 @@
 name: feature_file_picker
 description: "Native dialogs to pick files, folders and save locations, behind one injectable interface."
-version: 0.1.0
+version: 0.1.1
 publish_to: 'none'
 
 environment:

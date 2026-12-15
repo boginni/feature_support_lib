@@ -13,6 +13,7 @@ class FileEntryComponent extends StatelessWidget {
     required this.onSelect,
     required this.onActivate,
     this.onToggle,
+    this.sizeLabel,
   });
 
   final FileEntryEntity entry;
@@ -24,6 +25,9 @@ class FileEntryComponent extends StatelessWidget {
 
   // Only where several files are picked.
   final VoidCallback? onToggle;
+
+  // Takes the place of the file's own size, and gives a folder one.
+  final String? sizeLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +89,9 @@ class FileEntryComponent extends StatelessWidget {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                if (!entry.isFolder)
+                                if (sizeLabel case final sizeLabel?)
+                                  Text(sizeLabel, style: faint)
+                                else if (!entry.isFolder)
                                   Text(_size(entry.size), style: faint),
                                 if (modified != null)
                                   SizedBox(

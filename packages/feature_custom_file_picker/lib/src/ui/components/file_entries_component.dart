@@ -15,6 +15,7 @@ class FileEntriesComponent extends StatelessWidget {
     required this.onSelect,
     required this.onToggle,
     required this.onActivate,
+    this.sizeLabel,
   });
 
   final List<FileEntryEntity> entries;
@@ -25,6 +26,10 @@ class FileEntriesComponent extends StatelessWidget {
   final ValueChanged<FileEntryEntity> onSelect;
   final ValueChanged<FileEntryEntity> onToggle;
   final ValueChanged<FileEntryEntity> onActivate;
+
+  // What a row says the entry weighs, folders included. Without it, or where it
+  // gives null, files show their own size and folders none.
+  final String? Function(FileEntryEntity entry)? sizeLabel;
 
   static Key keyOf(FileEntryEntity entry) => GlobalObjectKey(entry);
 
@@ -51,6 +56,7 @@ class FileEntriesComponent extends StatelessWidget {
             ],
             onSelect: () => onSelect(entry),
             onActivate: () => onActivate(entry),
+            sizeLabel: sizeLabel?.call(entry),
             onToggle: several ? () => onToggle(entry) : null,
           );
         },

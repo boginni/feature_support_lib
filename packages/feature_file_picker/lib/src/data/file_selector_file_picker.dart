@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:file_selector/file_selector.dart';
 
 import '../domain/contracts/file_picker.dart';
@@ -65,9 +66,18 @@ class FileSelectorFilePicker implements FilePicker {
     return location?.path;
   }
 
+  /// iOS filters by Apple's type identifiers alone, and an extension of no
+  /// registered type (a SoundFont's, a score's) has none: there every file
+  /// can be picked, and only the extension tells.
   static List<XTypeGroup> _typeGroups(List<FileTypeGroupEntity> types) => [
     for (final type in types)
-      XTypeGroup(label: type.label, extensions: type.extensions),
+      XTypeGroup(
+        label: type.label,
+        extensions: type.extensions,
+        uniformTypeIdentifiers: defaultTargetPlatform == TargetPlatform.iOS
+            ? const ['public.data']
+            : null,
+      ),
   ];
 
   static PickedFileEntity _picked(XFile file) =>

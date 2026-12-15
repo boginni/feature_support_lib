@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:feature_custom_file_picker/feature_custom_file_picker.dart';
 import 'package:feature_custom_file_picker/src/data/xdg_user_dirs.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:platform_io/platform_io.dart';
 
 void main() {
   const source = LocalFileBrowserSource();
@@ -43,7 +44,7 @@ void main() {
 
       await expectLater(
         source.createFolder(folder.path, 'new'),
-        throwsA(isA<FileSystemException>()),
+        throwsA(isA<LocalFileException>()),
       );
     },
   );

@@ -10,13 +10,17 @@ class FilePlacesComponent extends StatelessWidget {
     super.key,
     required this.places,
     required this.folder,
-    required this.texts,
     required this.onOpen,
+    this.texts,
+    this.names = const {},
   });
 
   final List<FilePlaceEntity> places;
   final String folder;
-  final FilePickerTextsEntity texts;
+  final FilePickerTextsEntity? texts;
+
+  // For a page that shows the places without the rest of the picker's texts.
+  final Map<FilePlaceKindEnum, String> names;
   final ValueChanged<String> onOpen;
 
   @override
@@ -39,7 +43,9 @@ class FilePlacesComponent extends StatelessWidget {
               ).colorScheme.secondaryContainer,
               leading: Icon(_icon(place.kind), size: 20),
               title: Text(
-                texts.places[place.kind] ?? _name(place.path),
+                names[place.kind] ??
+                    texts?.places[place.kind] ??
+                    _name(place.path),
                 overflow: TextOverflow.ellipsis,
               ),
               onTap: () => onOpen(place.path),

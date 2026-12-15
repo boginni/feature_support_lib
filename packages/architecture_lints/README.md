@@ -29,6 +29,7 @@ plugins:
 | **Layers** | |
 | `respect_layers` | `ui` doesn't import `external`, `external` doesn't import `ui`, `domain` imports neither, nor Flutter |
 | `avoid_implementation_types` | a field or parameter is never typed as an `Impl` |
+| `avoid_dart_io` | nothing imports or exports `dart:io`, a conditional import's choices included, but the `platform_io` package: use its datasources |
 | `locator_only_in_routes` | only a `*_route.dart` file and `main.dart` use `AppDependencies` |
 | **Controllers, datasources, repositories** | |
 | `const_controllers` | a controller's constructor is `const` |

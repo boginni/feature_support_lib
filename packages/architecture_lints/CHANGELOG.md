@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Moved here from `vaibe_piano`.
+- Added `avoid_dart_io`: only `platform_io` imports `dart:io`.
 - Added `class_says_what`, `records_in_records_folder` and
   `avoid_static_classes`.
 - Added `blank_line_after_brace`, `blank_line_after_variables`,
